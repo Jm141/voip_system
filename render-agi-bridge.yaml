@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: voip-agi-bridge
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements_agi.txt
+    startCommand: python simple_agi_server_bridge.py
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.9.16
+      - key: FLASK_WEB_URL
+        value: https://voip-flask-web.onrender.com
+      - key: AGI_HOST
+        value: 0.0.0.0
+      - key: AGI_PORT
+        value: $PORT
+      - key: SERVICE_TYPE
+        value: agi_bridge
+      - key: ASTERISK_AMI_HOST
+        value: 10.198.215.71
+      - key: ASTERISK_AMI_PORT
+        value: 5038
+      - key: ASTERISK_AMI_USERNAME
+        value: admin
+      - key: ASTERISK_AMI_SECRET
+        value: admin
